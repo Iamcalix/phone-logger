@@ -837,6 +837,13 @@
 
 # if __name__ == "__main__":
 #     create_dashboard()
+import os, json
+creds_json = os.getenv("GOOGLE_CREDS")
+if creds_json:
+    with open("creditials.json", "w") as f:
+        f.write(creds_json)
+else:
+    raise Exception("Missing GOOGLE_CREDS environment variable")
 import streamlit as st
 import pandas as pd
 import gspread
